@@ -463,7 +463,7 @@ async function initDb(){
     unsubs.forEach(f=>f());unsubs=[];
     if(!u){db=null;authId=null;claimed=false;COLS.forEach(c=>S[c]=new Map());showLogin();renderAll();return}
     db=FB.db;authId=(u.email||'').split('@')[0].toLowerCase();
-    $('settingsBtn').hidden=false;
+    $('settingsBtn').hidden=authId!=='ewan';
     COLS.forEach(c=>unsubs.push(db.collection(c).onSnapshot(s=>{S[c]=new Map(s.docs.map(d=>[d.id,d.data()]));if(c==='membres')claim(s);renderAll()},err=>banner('Lecture impossible : '+(err?.message||'erreur')))));
   });
 }
