@@ -482,7 +482,7 @@ $('lgForm').onsubmit=async e=>{
   const id=$('lgId').value.trim().toLowerCase(),pw=$('lgPw').value;
   $('lgMsg').textContent='Connexion…';
   try{const FB=await fbReady;await FB.signIn(id+'@foyer-famille.app',pw);$('lgPw').value='';$('lgMsg').textContent=''}
-  catch(err){$('lgPw').value='';$('lgMsg').textContent=/network/i.test(err?.code||'')?'Pas de connexion internet':'Identifiant ou mot de passe incorrect';const f=$('lgForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
+  catch(err){$('lgPw').value='';const c=err?.code||'';$('lgMsg').textContent=/network/i.test(c)?'Pas de connexion internet':/password-does-not-meet/.test(c)?'Mot de passe trop faible : demande qu\'on le change (10 caractères, lettres et chiffres)':/too-many-requests/.test(c)?'Trop d\'essais : réessaie dans quelques minutes':'Identifiant ou mot de passe incorrect';const f=$('lgForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
 };
 $('lgCfg').onclick=()=>$('settingsBtn').click();
 $('meBtn').onclick=async()=>{(await fbReady).signOut()};
